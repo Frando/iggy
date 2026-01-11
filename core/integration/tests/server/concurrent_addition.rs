@@ -86,6 +86,9 @@ async fn matrix(
             let server_addr = test_server.get_websocket_addr().unwrap();
             Box::new(WebSocketClientFactory { server_addr })
         }
+        TransportProtocol::Iroh => {
+            panic!("Iroh transport is not supported for concurrent additions test.")
+        }
     };
 
     concurrent_scenario::run(&*client_factory, resource_type, path_type, use_barrier).await;

@@ -70,6 +70,9 @@ impl IggyClientBuilder {
                     WebSocketClient::from_connection_string(connection_string)?,
                 ));
             }
+            TransportProtocol::Iroh => {
+                return Err(IggyError::FeatureUnavailable);
+            }
         }
 
         Ok(builder)

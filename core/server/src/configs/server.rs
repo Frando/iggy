@@ -20,6 +20,7 @@ use crate::IGGY_ROOT_PASSWORD_ENV;
 use crate::configs::COMPONENT;
 use crate::configs::cluster::ClusterConfig;
 use crate::configs::http::HttpConfig;
+use crate::configs::iroh::IrohConfig;
 use crate::configs::quic::QuicConfig;
 use crate::configs::system::SystemConfig;
 use crate::configs::tcp::TcpConfig;
@@ -56,6 +57,7 @@ pub struct ServerConfig {
     pub personal_access_token: PersonalAccessTokenConfig,
     pub heartbeat: HeartbeatConfig,
     pub system: Arc<SystemConfig>,
+    pub iroh: IrohConfig,
     pub quic: QuicConfig,
     pub tcp: TcpConfig,
     pub http: HttpConfig,

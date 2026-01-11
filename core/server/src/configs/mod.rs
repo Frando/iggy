@@ -22,6 +22,7 @@ pub mod cluster;
 pub mod defaults;
 pub mod displays;
 pub mod http;
+pub mod iroh;
 pub mod quic;
 pub mod server;
 pub mod sharding;

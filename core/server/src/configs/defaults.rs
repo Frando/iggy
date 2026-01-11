@@ -23,6 +23,7 @@ use crate::configs::cluster::{ClusterConfig, NodeConfig, OtherNodeConfig, Transp
 use crate::configs::http::{
     HttpConfig, HttpCorsConfig, HttpJwtConfig, HttpMetricsConfig, HttpTlsConfig,
 };
+use crate::configs::iroh::IrohConfig;
 use crate::configs::quic::{QuicCertificateConfig, QuicConfig, QuicSocketConfig};
 use crate::configs::server::{
     DataMaintenanceConfig, HeartbeatConfig, MemoryPoolConfig, MessageSaverConfig,
@@ -54,6 +55,7 @@ impl Default for ServerConfig {
             message_saver: MessageSaverConfig::default(),
             personal_access_token: PersonalAccessTokenConfig::default(),
             system: Arc::new(SystemConfig::default()),
+            iroh: IrohConfig::default(),
             quic: QuicConfig::default(),
             tcp: TcpConfig::default(),
             websocket: WebSocketConfig::default(),
@@ -96,6 +98,16 @@ impl Default for QuicConfig {
             max_idle_timeout: SERVER_CONFIG.quic.max_idle_timeout.parse().unwrap(),
             certificate: QuicCertificateConfig::default(),
             socket: QuicSocketConfig::default(),
+        }
+    }
+}
+
+impl Default for IrohConfig {
+    fn default() -> IrohConfig {
+        IrohConfig {
+            enabled: SERVER_CONFIG.iroh.enabled,
+            bind_address: SERVER_CONFIG.iroh.bind_address.to_string(),
+            secret_key_path: SERVER_CONFIG.iroh.secret_key_path.to_string(),
         }
     }
 }

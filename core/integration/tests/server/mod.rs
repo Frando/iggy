@@ -139,6 +139,9 @@ async fn run_scenario(transport: TransportProtocol, scenario: ScenarioFn) {
                 let server_addr = server.get_websocket_addr().unwrap();
                 Box::new(WebSocketClientFactory { server_addr })
             }
+            TransportProtocol::Iroh => {
+                panic!("Iroh transport is not supported in integration tests.");
+            }
         }
     };
 

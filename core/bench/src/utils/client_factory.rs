@@ -52,5 +52,8 @@ pub fn create_client_factory(args: &IggyBenchArgs) -> Arc<dyn ClientFactory> {
         TransportProtocol::WebSocket => Arc::new(WebSocketClientFactory {
             server_addr: args.server_address().to_owned(),
         }),
+        TransportProtocol::Iroh => {
+            panic!("Iroh transport is not supported in benchmarks.")
+        }
     }
 }

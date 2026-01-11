@@ -49,6 +49,9 @@ impl TransportProtocolExt for TransportProtocol {
             TransportProtocol::Http => {
                 panic!("HTTP transport is not supported for the 'me' command")
             }
+            TransportProtocol::Iroh => {
+                panic!("Iroh transport is not supported for the 'me' command")
+            }
         }
     }
 }
@@ -124,6 +127,9 @@ impl IggyCmdTestCase for TestMeCmd {
             ],
             TransportProtocol::Http => {
                 panic!("HTTP transport is not supported for the 'me' command")
+            }
+            TransportProtocol::Iroh => {
+                panic!("Iroh transport is not supported for the 'me' command")
             }
         }
     }

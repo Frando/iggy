@@ -118,6 +118,7 @@ pub fn params_from_args_and_metrics(
         TransportProtocol::Quic => BenchmarkTransport::Quic,
         TransportProtocol::Http => BenchmarkTransport::Http,
         TransportProtocol::WebSocket => BenchmarkTransport::WebSocket,
+        TransportProtocol::Iroh => panic!("Iroh transport is not supported in benchmarks."),
     };
     let server_address = args.server_address().to_string();
     let remark = args.remark();

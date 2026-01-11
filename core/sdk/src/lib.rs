@@ -21,6 +21,7 @@ pub mod client_wrappers;
 pub mod clients;
 pub mod consumer_ext;
 pub mod http;
+pub mod iroh;
 mod leader_aware;
 pub mod prelude;
 pub mod quic;

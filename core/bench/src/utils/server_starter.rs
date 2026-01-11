@@ -168,6 +168,7 @@ async fn evaluate_server_start_condition(args: &IggyBenchArgs) -> (bool, HashMap
                 envs,
             )
         }
+        TransportProtocol::Iroh => (false, HashMap::new()),
     }
 }
 

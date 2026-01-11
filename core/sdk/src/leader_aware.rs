@@ -81,6 +81,9 @@ fn process_cluster_metadata(
                 TransportProtocol::Quic => leader_node.endpoints.quic,
                 TransportProtocol::Http => leader_node.endpoints.http,
                 TransportProtocol::WebSocket => leader_node.endpoints.websocket,
+                TransportProtocol::Iroh => {
+                    return Err(IggyError::FeatureUnavailable);
+                }
             };
             let leader_address = format!("{}:{}", leader_node.ip, leader_port);
 

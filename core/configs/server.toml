@@ -255,6 +255,17 @@ send_buffer_size = "64 KB"
 # SO_KEEPALIVE: whether to regularly send a keepalive packet maintaining the connection
 keepalive = false
 
+# Iroh protocol configuration.
+[iroh]
+# Controls whether the Iroh server is enabled.
+enabled = false
+
+# UDP bind address for the Iroh endpoint.
+bind_address = "0.0.0.0:0"
+
+# Path to the Iroh secret key file (hex-encoded).
+secret_key_path = "core/iroh/secret_key"
+
 # Message saver configuration.
 [message_saver]
 # Enables or disables the background process for saving buffered data to disk.

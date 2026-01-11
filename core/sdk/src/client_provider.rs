@@ -187,6 +187,9 @@ impl ClientProviderConfig {
                     tls_validate_certificate: args.websocket_tls_validate_certificate,
                 }));
             }
+            TransportProtocol::Iroh => {
+                return Err(ClientError::InvalidTransport("iroh".to_string()));
+            }
         }
 
         Ok(config)
@@ -246,5 +249,6 @@ pub async fn get_raw_client(
             };
             Ok(ClientWrapper::WebSocket(client))
         }
+        TransportProtocol::Iroh => Err(ClientError::InvalidTransport("iroh".to_string())),
     }
 }

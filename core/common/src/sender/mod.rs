@@ -16,12 +16,14 @@
  * under the License.
  */
 
+mod iroh_sender;
 mod quic_sender;
 mod tcp_sender;
 mod tcp_tls_sender;
 mod websocket_sender;
 mod websocket_tls_sender;
 
+pub use iroh_sender::IrohSender;
 pub use quic_sender::QuicSender;
 pub use tcp_sender::TcpSender;
 pub use tcp_tls_sender::TcpTlsSender;
@@ -58,6 +60,7 @@ macro_rules! forward_async_methods {
                     Self::Tcp(d) => d.$method_name$(::<$($generic),+>)?($( $arg ),*).await,
                     Self::TcpTls(s) => s.$method_name$(::<$($generic),+>)?($( $arg ),*).await,
                     Self::Quic(s) => s.$method_name$(::<$($generic),+>)?($( $arg ),*).await,
+                    Self::Iroh(s) => s.$method_name$(::<$($generic),+>)?($( $arg ),*).await,
                     Self::WebSocket(s) => s.$method_name$(::<$($generic),+>)?($( $arg ),*).await,
                     Self::WebSocketTls(s) => s.$method_name$(::<$($generic),+>)?($( $arg ),*).await,
                 }
@@ -87,6 +90,7 @@ pub enum SenderKind {
     Tcp(TcpSender),
     TcpTls(TcpTlsSender),
     Quic(QuicSender),
+    Iroh(IrohSender),
     WebSocket(WebSocketSender),
     WebSocketTls(WebSocketTlsSender),
 }
@@ -104,6 +108,16 @@ impl SenderKind {
 
     pub fn get_quic_sender(send_stream: SendStream, recv_stream: RecvStream) -> Self {
         Self::Quic(QuicSender {
+            send: send_stream,
+            recv: recv_stream,
+        })
+    }
+
+    pub fn get_iroh_sender(
+        send_stream: quinn::SendStream,
+        recv_stream: quinn::RecvStream,
+    ) -> Self {
+        Self::Iroh(IrohSender {
             send: send_stream,
             recv: recv_stream,
         })

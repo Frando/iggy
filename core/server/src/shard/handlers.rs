@@ -506,6 +506,9 @@ pub async fn handle_event(shard: &Rc<IggyShard>, event: ShardEvent) -> Result<()
                     shard.websocket_bound_address.set(Some(address));
                     let _ = shard.config_writer_notify.try_send(());
                 }
+                TransportProtocol::Iroh => {
+                    info!("Ignoring Iroh AddressBound event (no socket address tracking).");
+                }
             }
             Ok(())
         }

@@ -17,6 +17,7 @@
  * under the License.
  */
 
+use crate::configs::iroh::IrohConfig;
 use crate::configs::quic::{QuicCertificateConfig, QuicConfig};
 use crate::configs::server::{
     DataMaintenanceConfig, HeartbeatConfig, MessagesMaintenanceConfig, TelemetryConfig,
@@ -116,6 +117,16 @@ impl Display for QuicConfig {
     }
 }
 
+impl Display for IrohConfig {
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "{{ enabled: {}, bind_address: {}, secret_key_path: {} }}",
+            self.enabled, self.bind_address, self.secret_key_path
+        )
+    }
+}
+
 impl Display for QuicCertificateConfig {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         write!(
@@ -156,11 +167,12 @@ impl Display for ServerConfig {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         write!(
             f,
-            "{{ data_maintenance: {}, message_saver: {}, heartbeat: {}, system: {}, quic: {}, tcp: {}, http: {}, telemetry: {} }}",
+            "{{ data_maintenance: {}, message_saver: {}, heartbeat: {}, system: {}, iroh: {}, quic: {}, tcp: {}, http: {}, telemetry: {} }}",
             self.data_maintenance,
             self.message_saver,
             self.heartbeat,
             self.system,
+            self.iroh,
             self.quic,
             self.tcp,
             self.http,

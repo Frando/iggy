@@ -36,6 +36,7 @@ pub mod configs;
 pub mod diagnostics;
 pub mod http;
 pub mod io;
+pub mod iroh;
 pub mod log;
 pub mod quic;
 pub mod server_error;

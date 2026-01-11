@@ -57,6 +57,7 @@ human-repr = { workspace = true }
 humantime = { workspace = true }
 nix = { workspace = true }
 once_cell = { workspace = true }
+quinn = { workspace = true }
 rcgen = "0.14.6"
 ring = "0.17.14"
 rustls = { workspace = true }

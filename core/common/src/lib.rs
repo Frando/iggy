@@ -47,7 +47,8 @@ pub use commands::topics::*;
 pub use commands::users::*;
 pub use configs::*;
 pub use sender::{
-    QuicSender, Sender, SenderKind, TcpSender, TcpTlsSender, WebSocketSender, WebSocketTlsSender,
+    IrohSender, QuicSender, Sender, SenderKind, TcpSender, TcpTlsSender, WebSocketSender,
+    WebSocketTlsSender,
 };
 pub use traits::bytes_serializable::BytesSerializable;
 pub use traits::partitioner::Partitioner;
@@ -66,6 +67,9 @@ pub use types::configuration::auth_config::credentials::*;
 pub use types::configuration::http_config::http_client_config::*;
 pub use types::configuration::http_config::http_client_config_builder::*;
 pub use types::configuration::http_config::http_connection_string_options::*;
+pub use types::configuration::iroh_config::iroh_client_config::*;
+pub use types::configuration::iroh_config::iroh_client_reconnection_config::*;
+pub use types::configuration::iroh_config::iroh_connection_string_options::*;
 pub use types::configuration::quic_config::quic_client_config::*;
 pub use types::configuration::quic_config::quic_client_config_builder::*;
 pub use types::configuration::quic_config::quic_client_reconnection_config::*;
